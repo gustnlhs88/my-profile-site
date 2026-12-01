@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>홍길동 | 백엔드 · AEM 개발자</title>
+  <script>
+    try {
+      var t = localStorage.getItem('theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: 'var(--bg)', surface: 'var(--surface)', subtle: 'var(--subtle)',
+            fg: 'var(--fg)', muted: 'var(--muted)', line: 'var(--border)',
+            soft: 'var(--border-soft)', accent: 'var(--accent)', accentsoft: 'var(--accent-soft)'
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', '"Noto Sans KR"', 'Helvetica', 'Arial', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* 테마 색상 변수: GitHub Docs 계열 라이트/다크 */
+    :root{--bg:#fff;--surface:#fff;--subtle:#f6f8fa;--fg:#1f2328;--muted:#656d76;--border:#d0d7de;--border-soft:#e7ebef;--accent:#0969da;--accent-soft:#ddf4ff;--shadow:0 8px 24px rgba(140,149,159,.18);color-scheme:light dark}
+    html[data-theme="dark"]{--bg:#0d1117;--surface:#0d1117;--subtle:#161b22;--fg:#e6edf3;--muted:#8b949e;--border:#30363d;--border-soft:#21262d;--accent:#58a6ff;--accent-soft:#0c2d4a;--shadow:0 8px 24px rgba(1,4,9,.55)}
+    @media(prefers-color-scheme:dark){html:not([data-theme="light"]){--bg:#0d1117;--surface:#0d1117;--subtle:#161b22;--fg:#e6edf3;--muted:#8b949e;--border:#30363d;--border-soft:#21262d;--accent:#58a6ff;--accent-soft:#0c2d4a;--shadow:0 8px 24px rgba(1,4,9,.55)}}
+    html{scroll-behavior:smooth;scroll-padding-top:7rem}
+    body{background:var(--bg);color:var(--fg);font-size:14px}
+    .tab.active{color:var(--fg);font-weight:650;border-bottom-color:#fd8c73}
+    .side-link.active{background:var(--accent-soft);font-weight:650}
+    details[open] .chev{transform:rotate(90deg)}
+    summary::-webkit-details-marker{display:none}
+    .sidebar-open #sidebar{transform:translateX(0)}
+    .sidebar-open #overlay{display:block}
+    a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-[100] h-16 flex items-center justify-between gap-5 px-3 sm:px-6 bg-surface border-b border-line">
+    <div class="flex items-center gap-2">
+      <button id="menu-toggle" aria-label="목차 열기" class="md:hidden h-[34px] min-w-[34px] border border-line rounded-[7px] hover:bg-subtle">☰</button>
+      <a href="#home" class="flex items-center gap-2.5 text-fg no-underline">
+        <span class="w-[34px] h-[34px] rounded-lg grid place-items-center bg-[#24292f] text-white font-extrabold">홍</span>
+        <span class="flex flex-col leading-[1.05]">
+          <strong class="text-sm">홍길동</strong>
+          <small class="hidden sm:block text-[10px] text-muted mt-1 font-medium">backend · AEM archive</small>
+        </span>
+      </a>
+    </div>
+    <div class="flex items-center gap-2">
+      <a href="mailto:hello@example.com" class="hidden sm:grid h-[34px] px-3 place-items-center border border-line rounded-[7px] text-xs hover:bg-subtle">✉ 메일</a>
+      <a href="https://github.com/example" target="_blank" rel="noopener" class="h-[34px] min-w-[34px] grid place-items-center border border-line rounded-[7px] hover:bg-subtle" aria-label="GitHub">↗</a>
+      <button id="theme-toggle" aria-label="테마 전환" class="h-[34px] min-w-[34px] border border-line rounded-[7px] hover:bg-subtle">◐</button>
+    </div>
+  </header>
+
+  <!-- Top tabs -->
+  <nav class="sticky top-16 z-[90] h-12 flex items-end gap-[3px] px-4 bg-surface border-b border-line overflow-x-auto">
+    <a href="#home" class="tab h-[47px] flex items-center gap-1.5 px-[11px] text-xs text-muted whitespace-nowrap border-b-2 border-transparent hover:text-fg hover:bg-subtle rounded-t-md">⌂ 홈</a>
+    <a href="#about" class="tab h-[47px] flex items-center gap-1.5 px-[11px] text-xs text-muted whitespace-nowrap border-b-2 border-transparent hover:text-fg hover:bg-subtle rounded-t-md">📘 소개</a>
+    <a href="#skills" class="tab h-[47px] flex items-center gap-1.5 px-[11px] text-xs text-muted whitespace-nowrap border-b-2 border-transparent hover:text-fg hover:bg-subtle rounded-t-md">⚙ 기술</a>
+    <a href="#projects" class="tab h-[47px] flex items-center gap-1.5 px-[11px] text-xs text-muted whitespace-nowrap border-b-2 border-transparent hover:text-fg hover:bg-subtle rounded-t-md">📊 프로젝트</a>
+    <a href="#contact" class="tab h-[47px] flex items-center gap-1.5 px-[11px] text-xs text-muted whitespace-nowrap border-b-2 border-transparent hover:text-fg hover:bg-subtle rounded-t-md">✉ 연락처</a>
+  </nav>
+
+  <div class="flex min-h-[calc(100vh-7rem)]">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed md:sticky left-0 top-28 z-50 h-[calc(100vh-7rem)] w-[286px] shrink-0 -translate-x-full md:translate-x-0 transition-transform bg-subtle border-r border-line px-3 pt-[18px] pb-8 overflow-auto shadow-[var(--shadow)] md:shadow-none">
+      <div class="flex items-center justify-between px-2 pb-3 mb-1.5 border-b border-line text-[11.5px] font-semibold text-muted uppercase tracking-wide">
+        목차 <span class="border border-line rounded-full px-[7px] py-0.5 text-[10px] normal-case">v1</span>
+      </div>
+      <a href="#home" class="side-link block rounded-md px-2 py-2 text-[12.5px] font-semibold hover:bg-line/30">🏠 홈</a>
+      <a href="#about" class="side-link block rounded-md px-2 py-2 text-[12.5px] font-semibold hover:bg-line/30">📘 소개</a>
+      <a href="#skills" class="side-link block rounded-md px-2 py-2 text-[12.5px] font-semibold hover:bg-line/30">⚙ 기술 스택</a>
+      <details open class="my-px">
+        <summary class="flex items-center justify-between rounded-md px-2 py-2 text-[12.5px] font-semibold cursor-pointer hover:bg-line/30">
+          <span>📊 프로젝트</span><span class="chev text-muted transition">›</span>
+        </summary>
+        <a href="#p-genesis" class="side-link block ml-4 pl-3 py-2 border-l border-line text-[12.5px] text-muted hover:text-fg hover:border-accent">· 제네시스</a>
+        <a href="#p-koreanair" class="side-link block ml-4 pl-3 py-2 border-l border-line text-[12.5px] text-muted hover:text-fg hover:border-accent">· 대한항공</a>
+        <a href="#p-hankook" class="side-link block ml-4 pl-3 py-2 border-l border-line text-[12.5px] text-muted hover:text-fg hover:border-accent">· 한국타이어</a>
+      </details>
+      <a href="#contact" class="side-link block rounded-md px-2 py-2 text-[12.5px] font-semibold hover:bg-line/30">✉ 연락처</a>
+      <div class="flex flex-col gap-[3px] border-t border-line mt-[18px] pt-3.5 px-2 text-[10.5px] text-muted">
+        <strong class="text-xs text-fg">홍길동</strong>
+        백엔드 · AEM 개발자
+      </div>
+    </aside>
+    <div id="overlay" class="hidden md:!hidden fixed inset-x-0 bottom-0 top-28 z-[45] bg-black/45"></div>
+
+    <main class="flex-1 min-w-0">
+      <div class="max-w-[1220px] mx-auto px-3.5 sm:px-8 md:px-11 pt-7 pb-20">
+
+        <!-- Home -->
+        <section id="home">
+          <div class="flex items-center gap-1.5 text-[11.5px] text-muted mb-5">
+            <a href="#home" class="text-accent hover:underline">profile</a> › <strong class="text-fg font-semibold">홈</strong>
+          </div>
+          <div class="flex items-start gap-4 sm:gap-[22px] pt-2 pb-8 border-b border-soft">
+            <div class="w-12 h-12 sm:w-16 sm:h-16 shrink-0 grid place-items-center rounded-[14px] border border-line bg-gradient-to-b from-surface to-subtle text-2xl sm:text-4xl">🗄️</div>
+            <div>
+              <h1 class="text-[27px] sm:text-4xl font-bold tracking-tight mb-2.5">백엔드 개발자 홍길동</h1>
+              <p class="text-sm leading-[1.7] text-muted max-w-[720px]">
+                Java 기반 백엔드와 Adobe Experience Manager(AEM) 개발을 주로 합니다.
+                대형 기업 사이트의 컴포넌트, 서비스, API 연동을 안정적으로 만드는 일을 합니다.
+              </p>
+              <div class="flex gap-2 mt-[18px]">
+                <a href="#projects" class="h-[34px] px-3 inline-flex items-center rounded-[7px] border border-[#1f883d] bg-[#1f883d] text-white text-xs font-semibold hover:bg-[#1a7f37]">프로젝트 보기</a>
+                <a href="#contact" class="h-[34px] px-3 inline-flex items-center rounded-[7px] border border-line bg-surface text-xs font-semibold hover:bg-subtle">연락하기</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="mt-7">
+          <div class="mb-3.5">
+            <h2 class="text-lg font-semibold mb-1">소개</h2>
+            <p class="text-xs text-muted">간단한 자기소개</p>
+          </div>
+          <div class="border border-line border-l-[3px] border-l-accent rounded-lg px-4 py-3.5 bg-subtle">
+            <strong class="block text-xs mb-1.5">Backend · AEM</strong>
+            <p class="text-[11.5px] leading-relaxed text-muted">
+              Java/Spring 기반 서버 개발과 AEM(Sling, OSGi, HTL) 프로젝트 경험이 많습니다.
+              콘텐츠 작성자와 개발자가 모두 편하게 쓰는 구조를 만드는 데 관심이 있고, 운영 안정성과 유지보수성을 중요하게 생각합니다.
+            </p>
+          </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills" class="mt-7">
+          <div class="mb-3.5">
+            <h2 class="text-lg font-semibold mb-1">기술 스택</h2>
+            <p class="text-xs text-muted">주로 사용하는 기술</p>
+          </div>
+          <div class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="grid grid-cols-[42px_minmax(0,1fr)_auto] gap-3 items-start min-h-[110px] p-4 rounded-[10px] border border-line bg-surface">
+              <div class="w-10 h-10 grid place-items-center rounded-[9px] bg-subtle border border-soft text-xl">☕</div>
+              <div><strong class="block text-[13px] mb-1.5">Backend</strong><small class="block text-[11px] leading-normal text-muted">Java, Spring Boot, JPA, REST API</small></div>
+              <span class="text-[10.5px] text-muted border border-line rounded-full px-[7px] py-[3px] bg-subtle">4</span>
+            </div>
+            <div class="grid grid-cols-[42px_minmax(0,1fr)_auto] gap-3 items-start min-h-[110px] p-4 rounded-[10px] border border-line bg-surface">
+              <div class="w-10 h-10 grid place-items-center rounded-[9px] bg-subtle border border-soft text-xl">🧩</div>
+              <div><strong class="block text-[13px] mb-1.5">AEM</strong><small class="block text-[11px] leading-normal text-muted">Sling Model, OSGi, HTL, Dispatcher, Workflow</small></div>
+              <span class="text-[10.5px] text-muted border border-line rounded-full px-[7px] py-[3px] bg-subtle">5</span>
+            </div>
+            <div class="grid grid-cols-[42px_minmax(0,1fr)_auto] gap-3 items-start min-h-[110px] p-4 rounded-[10px] border border-line bg-surface">
+              <div class="w-10 h-10 grid place-items-center rounded-[9px] bg-subtle border border-soft text-xl">🛢️</div>
+              <div><strong class="block text-[13px] mb-1.5">Database</strong><small class="block text-[11px] leading-normal text-muted">MySQL, Oracle, JCR(Oak)</small></div>
+              <span class="text-[10.5px] text-muted border border-line rounded-full px-[7px] py-[3px] bg-subtle">3</span>
+            </div>
+            <div class="grid grid-cols-[42px_minmax(0,1fr)_auto] gap-3 items-start min-h-[110px] p-4 rounded-[10px] border border-line bg-surface">
+              <div class="w-10 h-10 grid place-items-center rounded-[9px] bg-subtle border border-soft text-xl">🚀</div>
+              <div><strong class="block text-[13px] mb-1.5">DevOps</strong><small class="block text-[11px] leading-normal text-muted">Git, Maven, Jenkins, Linux</small></div>
+              <span class="text-[10.5px] text-muted border border-line rounded-full px-[7px] py-[3px] bg-subtle">4</span>
+            </div>
+            <div class="grid grid-cols-[42px_minmax(0,1fr)_auto] gap-3 items-start min-h-[110px] p-4 rounded-[10px] border border-line bg-surface">
+              <div class="w-10 h-10 grid place-items-center rounded-[9px] bg-subtle border border-soft text-xl">🎨</div>
+              <div><strong class="block text-[13px] mb-1.5">Frontend</strong><small class="block text-[11px] leading-normal text-muted">HTML, CSS, JavaScript, Tailwind CSS</small></div>
+              <span class="text-[10.5px] text-muted border border-line rounded-full px-[7px] py-[3px] bg-subtle">4</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects" class="mt-7">
+          <div class="mb-3.5">
+            <h2 class="text-lg font-semibold mb-1">프로젝트</h2>
+            <p class="text-xs text-muted">AEM 기반 기업 사이트 구축 (설명은 샘플입니다)</p>
+          </div>
+          <div class="border border-line rounded-[10px] overflow-hidden bg-surface">
+            <a id="p-genesis" href="https://www.genesis.com/kr/ko" target="_blank" rel="noopener" class="grid grid-cols-[36px_minmax(0,1fr)_18px] sm:grid-cols-[40px_minmax(0,1fr)_auto_22px] items-center gap-2.5 min-h-[66px] px-3.5 py-2.5 border-b border-soft hover:bg-subtle group">
+              <span class="w-[34px] h-[34px] grid place-items-center rounded-lg border border-soft bg-subtle">🚗</span>
+              <span class="min-w-0"><strong class="block text-[13px] mb-[3px] truncate group-hover:underline">제네시스 홈페이지</strong><small class="block text-[11px] text-muted truncate">AEM 컴포넌트 개발, 서비스 연동 API 구현</small></span>
+              <span class="hidden sm:block text-[10.5px] text-muted border border-line rounded-full px-[7px] py-[3px] whitespace-nowrap">AEM · Java</span>
+              <span class="text-lg text-muted">›</span>
+            </a>
+            <a id="p-koreanair" href="https://www.koreanair.com/" target="_blank" rel="noopener" class="grid grid-cols-[36px_minmax(0,1fr)_18px] sm:grid-cols-[40px_minmax(0,1fr)_auto_22px] items-center gap-2.5 min-h-[66px] px-3.5 py-2.5 border-b border-soft hover:bg-subtle group">
+              <span class="w-[34px] h-[34px] grid place-items-center rounded-lg border border-soft bg-subtle">✈️</span>
+              <span class="min-w-0"><strong class="block text-[13px] mb-[3px] truncate group-hover:underline">대한항공 홈페이지</strong><small class="block text-[11px] text-muted truncate">다국어 콘텐츠 구조 설계, OSGi 서비스 및 Dispatcher 설정</small></span>
+              <span class="hidden sm:block text-[10.5px] text-muted border border-line rounded-full px-[7px] py-[3px] whitespace-nowrap">AEM · OSGi</span>
+              <span class="text-lg text-muted">›</span>
+            </a>
+            <a id="p-hankook" href="https://www.hankooktire.com/kr/ko/home.html" target="_blank" rel="noopener" class="grid grid-cols-[36px_minmax(0,1fr)_18px] sm:grid-cols-[40px_minmax(0,1fr)_auto_22px] items-center gap-2.5 min-h-[66px] px-3.5 py-2.5 hover:bg-subtle group">
+              <span class="w-[34px] h-[34px] grid place-items-center rounded-lg border border-soft bg-subtle">🛞</span>
+              <span class="min-w-0"><strong class="block text-[13px] mb-[3px] truncate group-hover:underline">한국타이어 홈페이지</strong><small class="block text-[11px] text-muted truncate">제품 정보 연동, 검색 및 콘텐츠 서비스 백엔드 개발</small></span>
+              <span class="hidden sm:block text-[10.5px] text-muted border border-line rounded-full px-[7px] py-[3px] whitespace-nowrap">AEM · REST</span>
+              <span class="text-lg text-muted">›</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="mt-7">
+          <div class="mb-3.5">
+            <h2 class="text-lg font-semibold mb-1">연락처</h2>
+            <p class="text-xs text-muted">프로젝트 제안이나 문의는 언제든 환영합니다.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="mailto:hello@example.com" class="h-[34px] px-3 inline-flex items-center rounded-[7px] border border-[#1f883d] bg-[#1f883d] text-white text-xs font-semibold hover:bg-[#1a7f37]">hello@example.com</a>
+            <a href="https://github.com/example" target="_blank" rel="noopener" class="h-[34px] px-3 inline-flex items-center rounded-[7px] border border-line bg-surface text-xs font-semibold hover:bg-subtle">GitHub ↗</a>
+          </div>
+        </section>
+
+        <footer class="mt-14 pt-5 border-t border-soft text-[11px] text-muted">© 2026 홍길동. All rights reserved.</footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
